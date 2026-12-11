@@ -14,7 +14,7 @@ PayShare est un site statique (HTML/CSS/JS, publié sur GitHub Pages, sans serve
 - Tout est en euros.
 - Chaque dépense est répartie à parts égales entre **tous** les participants du groupe, y compris ceux ajoutés après coup : ajouter un participant le fait entrer dans toutes les dépenses déjà saisies, et en retirer un redistribue ses parts entre les autres.
 - Les données restent dans le navigateur (localStorage), avec export/import d'un fichier JSON.
-- Interface en français, utilisable sur mobile (dès 360 px de large) comme sur ordinateur.
+- Interface en français, utilisable sur mobile (dès 360 px de large (repère, à confirmer en E2)) comme sur ordinateur.
 
 ## Socle technique (étape 0)
 
@@ -25,60 +25,18 @@ Le squelette du site n'est pas une fonctionnalité : il est livré avant la fonc
 - Node.js ne sert qu'aux tests : `node:test` pour le calcul, Playwright pour l'interface et les parcours.
 
 Critères d'acceptation provisoires :
-- La page publiée sur GitHub Pages affiche le titre « PayShare » et les zones vides de la disposition décrite plus bas, avec les couleurs, la police et les cartes de la direction visuelle.
-- Les valeurs de la direction visuelle existent sous forme de variables CSS.
+- La page publiée sur GitHub Pages affiche le titre « PayShare » et les zones vides de la disposition décrite plus bas.
 - `npm test` lance les tests de calcul et les tests Playwright ; au moins un test de chaque sorte existe et passe.
 - Le README indique comment ouvrir le site en local et lancer les tests.
-
-## Modèle de données
-
-Il n'y a pas de base relationnelle : le groupe est un seul objet JSON, enregistré dans le localStorage et identique au fichier exporté.
-
-- **Groupe** : numéro de version du format, liste ordonnée des participants, liste des dépenses.
-- **Participant** : identifiant unique, nom. Sa position dans la liste est l'ordre d'ajout (utilisé pour attribuer les centimes restants).
-- **Dépense** : identifiant unique, libellé, montant en **centimes entiers**, identifiant du payeur, date (AAAA-MM-JJ), instant de création (pour départager deux dépenses à la même date).
-
-Les parts, soldes et remboursements ne sont jamais stockés : ils sont recalculés à partir de ces données à chaque modification.
 
 ## Disposition de l'écran
 
 - **En-tête** : titre « PayShare » et boutons Exporter, Importer, Réinitialiser.
-- **Ordinateur (768 px de large et plus), deux colonnes :**
+- **Ordinateur (768 px de large et plus (repère, à confirmer en E2)), deux colonnes :**
   - à gauche : le formulaire de dépense, puis la liste des dépenses en dessous ;
   - à droite : la liste des participants, chacun avec son solde sur la même ligne, puis le bloc Remboursements.
-- **Mobile (moins de 768 px), une seule colonne, dans cet ordre :** participants (avec soldes), formulaire de dépense, liste des dépenses, remboursements.
-- Quel que soit l'écran, la liste des dépenses en affiche au plus 5 ; un bouton permet d'en voir davantage (voir fonctionnalité 2), pour que les remboursements restent accessibles sans long défilement.
-
-## Direction visuelle
-
-Ambiance **sobre et claire** : un outil qui inspire confiance, lisible au soleil sur mobile. Un seul thème clair, pas de mode sombre.
-
-Ces valeurs sont définies une fois, en variables CSS, dans le socle (étape 0) ; aucune couleur ni taille n'est écrite en dur ailleurs.
-
-| Rôle | Valeur |
-|---|---|
-| Fond de page | `#F8FAFC` (gris très clair) |
-| Fond des cartes | `#FFFFFF` |
-| Bordures, séparateurs | `#E2E8F0` |
-| Texte principal | `#0F172A` |
-| Texte secondaire (dates, totaux) | `#475569` |
-| Couleur principale (titre, boutons, liens, focus) | `#0F766E` (bleu-vert) |
-| Solde « à recevoir » | `#15803D` (vert), précédé de « + » |
-| Solde « à payer » | `#C2410C` (orangé), précédé de « − » |
-| Solde nul | `#64748B` (gris) |
-| Messages d'erreur de saisie | `#B91C1C` (rouge, distinct de « à payer ») |
-
-- **Typographie** : police système de l'appareil (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`), taille de base 16 px ; les montants utilisent des chiffres à largeur fixe (`font-variant-numeric: tabular-nums`) pour rester alignés.
-- **Blocs** : chaque bloc (participants, formulaire, dépenses, remboursements) est une carte blanche avec une ombre légère, posée sur le fond de page.
-- **Arrondis** : 8 px pour les cartes, boutons et champs.
-- **Espacements** : multiples de 8 px.
-
-Critères d'acceptation provisoires :
-- Tout texte respecte un contraste d'au moins 4,5:1 avec son fond (niveau WCAG AA), vérifié automatiquement.
-- Aucune information n'est portée par la seule couleur (signe et libellé accompagnent toujours la couleur des soldes).
-- Tout élément interactif est utilisable au clavier et montre un contour de focus visible dans la couleur principale.
-- Sur mobile, boutons et champs font au moins 44 px de haut.
-- Aucune police ni image n'est chargée depuis un autre site.
+- **Mobile (moins de 768 px (repère, à confirmer en E2)), une seule colonne, dans cet ordre :** participants (avec soldes), formulaire de dépense, liste des dépenses, remboursements.
+- Quel que soit l'écran, la liste des dépenses en affiche au plus 5 (repère, à confirmer en E2) ; un bouton permet d'en voir davantage (voir fonctionnalité 2), pour que les remboursements restent accessibles sans long défilement.
 
 ## Fonctionnalités (par ordre de priorité)
 
@@ -109,7 +67,7 @@ Critères d'acceptation provisoires :
 - Les dépenses s'affichent sous forme de liste ; chaque ligne montre la date (JJ/MM/AAAA), le libellé, le montant et le payeur.
 - La liste est triée par date décroissante (la plus récente en haut) ; à date égale, la dernière saisie est en haut.
 - Sans dépense, la liste affiche « Aucune dépense pour l'instant ».
-- La liste affiche au plus les 5 premières dépenses. S'il en reste, un bouton « Afficher X autres dépenses » apparaît, X étant le minimum entre 5 et le nombre de dépenses non affichées ; chaque clic en affiche X de plus. Le bouton disparaît quand tout est affiché.
+- La liste affiche au plus les 5 premières dépenses. S'il en reste, un bouton « Afficher X autres dépenses » apparaît, X étant le minimum entre 5 et le nombre de dépenses non affichées ; chaque clic en affiche X de plus. Le bouton disparaît quand tout est affiché. (Pagination par 5 : repère, à confirmer en E2.)
 - Chaque ligne propose « Modifier » et « Supprimer ».
 - « Modifier » charge la dépense dans le formulaire, dont le bouton devient « Enregistrer les modifications » avec un bouton « Annuler » ; après enregistrement, la ligne, les soldes et les remboursements sont à jour.
 - « Supprimer » demande une confirmation ; après confirmation, la dépense disparaît de la liste et n'est plus comptée.
@@ -121,7 +79,7 @@ Montrer, pour chaque participant, ce qu'il a payé, ce qu'il doit et son solde.
 
 Critères d'acceptation provisoires :
 - Chaque ligne de la liste des participants affiche son total payé, le total de ses parts et son solde (payé − parts).
-- Un solde positif est libellé « à recevoir » et un solde négatif « à payer » ; ils sont aussi distingués visuellement, mais jamais par la seule couleur.
+- Un solde positif est libellé « à recevoir » et un solde négatif « à payer ».
 - La somme des soldes du groupe vaut toujours exactement 0,00 €.
 - Les montants sont affichés au format français (ex. « 1 234,50 € »).
 - Les soldes se mettent à jour dès qu'une dépense ou un participant est ajouté, modifié ou supprimé, sans recharger la page.
@@ -137,7 +95,7 @@ Critères d'acceptation provisoires :
 - Aucun virement de 0 € n'est proposé, et personne ne se paie lui-même.
 - Si tous les soldes sont nuls, le bloc affiche « Personne ne doit rien ».
 - Quand plusieurs listes ont le même nombre minimal de virements, l'appli choisit toujours la même pour les mêmes données : même affichage à chaque mise à jour et après rechargement.
-- Le calcul reste instantané pour 5 participants (moins de 100 ms).
+- Le calcul reste instantané pour 5 participants (moins de 100 ms (repère, à confirmer en E2)).
 
 ### 5. Sauvegarder, exporter et importer
 
@@ -145,7 +103,7 @@ Conserver le groupe entre deux visites et pouvoir le sauvegarder ou le déplacer
 
 Critères d'acceptation provisoires :
 - Toute modification est enregistrée automatiquement dans le navigateur ; après rechargement de la page, participants et dépenses sont identiques.
-- Le bouton « Exporter » télécharge un fichier JSON au format du modèle de données, nommé `payshare-AAAA-MM-JJ.json`.
+- Le bouton « Exporter » télécharge un fichier JSON contenant les participants et les dépenses, nommé `payshare-AAAA-MM-JJ.json`.
 - Le bouton « Importer » ouvre un sélecteur de fichier ; après confirmation, le fichier remplace le groupe en cours et l'affichage reflète les données importées.
 - Un fichier invalide (pas du JSON, structure inattendue, plus de 5 participants, montant incorrect…) est refusé avec un message, sans modifier le groupe en cours.
 - Le bouton « Réinitialiser » efface le groupe après confirmation ; la page revient à son état vide.
@@ -160,15 +118,15 @@ Critères d'acceptation provisoires :
 - Comptes utilisateurs, serveur, synchronisation en ligne, partage du groupe avec les autres membres.
 - Paiement ou lien vers un service de paiement.
 - Autres langues que le français.
+- Direction visuelle et accessibilité.
 
 ## Définition de « fini »
 
 Le projet est fini quand :
 
 1. Le site est publié sur GitHub Pages et fonctionne sans serveur ni compte, dans un navigateur récent (Chrome, Firefox, Safari), sur mobile et sur ordinateur.
-2. Le socle, la direction visuelle et les 5 fonctionnalités ci-dessus respectent tous leurs critères d'acceptation (dans leur version validée).
-3. Trois niveaux de tests automatisés existent et passent avec `npm test` :
+2. Chaque critère d'acceptation validé est couvert par au moins un test qui passe avec `npm test`, sur trois niveaux :
    - **calcul** (`node:test`) : parts, arrondis, soldes et remboursements, dont la comparaison avec une recherche exhaustive ;
-   - **interface** (Playwright) : chaque effet visible attendu est vérifié dans la page (ex. une dépense créée est bien présente dans la liste, un message d'erreur s'affiche pour un montant invalide, le bouton « Afficher X autres dépenses » porte le bon X), ainsi que le contraste et la navigation au clavier ;
+   - **interface** (Playwright) : chaque effet visible attendu est vérifié dans la page (ex. une dépense créée est bien présente dans la liste, un message d'erreur s'affiche pour un montant invalide, le bouton « Afficher X autres dépenses » porte le bon X) ;
    - **parcours** (Playwright) : au moins un scénario de bout en bout, en largeur ordinateur et en largeur mobile — créer le groupe, saisir des dépenses, lire soldes et remboursements, recharger, exporter puis réimporter.
-4. Le README explique ce que fait PayShare, donne le lien du site et la commande pour lancer les tests.
+3. Le README explique ce que fait PayShare, donne le lien du site et la commande pour lancer les tests.
