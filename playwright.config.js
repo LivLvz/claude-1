@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // BASE_URL permet de lancer les mêmes tests contre le site publié
-// (ex. BASE_URL=https://livlvz.github.io/claude-1/). Sans elle, Playwright
+// (ex. BASE_URL=https://livlvz.github.io/PayShare/). Sans elle, Playwright
 // démarre lui-même le serveur local avec `npm start`.
 const urlDistante = process.env.BASE_URL;
 const port = 8080;

@@ -1,0 +1,59 @@
+# À chaque push sur main : lance npm test, puis publie site/ sur GitHub Pages
+# seulement si tous les tests passent. Si un test échoue, le job deploy est
+# sauté et la version en ligne reste la précédente.
+name: Tests et publication
+
+on:
+  push:
+    branches: [main]
+
+# Droits minimaux : lire le dépôt, publier sur Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule publication à la fois ; une publication en cours n'est pas annulée.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances (package-lock.json)
+        run: npm ci
+
+      - name: Installer Chromium et ses bibliothèques système
+        run: npx playwright install --with-deps chromium
+
+      - name: Lancer les tests
+        run: npm test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/configure-pages@v6
+
+      - name: Préparer le dossier site/ pour Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Publier sur GitHub Pages
+        id: publication
+        uses: actions/deploy-pages@v5

@@ -14,8 +14,8 @@ Site publié : [à venir - étape E3]
 ## Installation
 
 ```
-git clone https://github.com/LivLvz/claude-1.git
-cd claude-1
+git clone https://github.com/LivLvz/PayShare.git
+cd PayShare
 npm install
 npx playwright install chromium
 ```
