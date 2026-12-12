@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayShare</title>
+  <!-- Icône vide : évite une requête /favicon.ico qui finirait en 404 dans la console. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>PayShare</h1>
+  </header>
+
+  <!-- Zones dans l'ordre mobile ; la disposition sur ordinateur vient du CSS. -->
+  <main>
+    <section class="zone-participants" aria-labelledby="titre-participants">
+      <h2 id="titre-participants">Participants</h2>
+    </section>
+    <section class="zone-nouvelle-depense" aria-labelledby="titre-nouvelle-depense">
+      <h2 id="titre-nouvelle-depense">Nouvelle dépense</h2>
+    </section>
+    <section class="zone-depenses" aria-labelledby="titre-depenses">
+      <h2 id="titre-depenses">Dépenses</h2>
+    </section>
+    <section class="zone-remboursements" aria-labelledby="titre-remboursements">
+      <h2 id="titre-remboursements">Remboursements</h2>
+    </section>
+  </main>
+</body>
+</html>

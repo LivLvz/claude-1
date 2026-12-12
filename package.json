@@ -1,0 +1,14 @@
+{
+  "name": "payshare",
+  "version": "0.1.0",
+  "description": "Partage de frais en groupe : soldes et remboursements minimaux.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node outils/serveur.js",
+    "test": "node --test \"tests/unitaires/**/*.test.js\" && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

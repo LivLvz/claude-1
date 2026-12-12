@@ -1,0 +1,38 @@
+/* PayShare : mise en page. La direction visuelle est hors périmètre :
+   ce fichier ne règle que la disposition des zones. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+/* Mobile (par défaut) : une colonne, dans l'ordre du HTML. */
+main {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Ordinateur : deux colonnes, chaque zone placée dans sa case.
+   Nouvelle dépense | Participants
+   Dépenses         | Remboursements */
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "nouvelle-depense participants"
+      "depenses         remboursements";
+    align-items: start;
+  }
+
+  .zone-participants     { grid-area: participants; }
+  .zone-nouvelle-depense { grid-area: nouvelle-depense; }
+  .zone-depenses         { grid-area: depenses; }
+  .zone-remboursements   { grid-area: remboursements; }
+}
