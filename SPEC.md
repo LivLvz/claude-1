@@ -22,21 +22,34 @@ Le squelette du site n'est pas une fonctionnalité : il est livré avant la fonc
 
 - HTML, CSS et JavaScript (modules ES natifs) servis tels quels : aucune étape de build, aucune bibliothèque nécessaire au fonctionnement du site.
 - Le calcul (parts, soldes, remboursements) vit dans un module séparé de l'affichage, sans accès au DOM, pour être testable seul.
-- Node.js ne sert qu'aux tests : `node:test` pour le calcul, Playwright pour l'interface et les parcours.
+- Node.js ne sert qu'au développement :
+  - un petit serveur local écrit avec les modules intégrés de Node, lancé par `npm start` (les modules ES ne se chargent pas depuis un fichier ouvert directement, en `file://`) ;
+  - les tests : `node:test` pour le calcul, Playwright pour l'interface et les parcours, exécutés dans Chromium seulement, le moteur de Chrome fourni par Playwright. Playwright démarre lui-même le serveur local.
+- Playwright est la seule dépendance du projet, et seulement de développement.
+- Publication : à chaque push sur `main`, un workflow GitHub Actions lance `npm test`, puis publie le site sur GitHub Pages seulement si tous les tests passent. La mise en production (version validée, lien dans le README) reste traitée en E3.
+- Au stade du socle, la page montre l'en-tête et les quatre zones de la disposition (voir plus bas), vides, chacune avec son titre.
 
 Critères d'acceptation provisoires :
-- La page publiée sur GitHub Pages affiche le titre « PayShare » et les zones vides de la disposition décrite plus bas.
-- `npm test` lance les tests de calcul et les tests Playwright ; au moins un test de chaque sorte existe et passe.
-- Le README indique comment ouvrir le site en local et lancer les tests.
+- `npm start` sert le site en local ; la page s'ouvre dans le navigateur sans erreur dans la console.
+- `npm test` lance les tests de calcul puis les tests Playwright, sans avoir à démarrer le serveur à la main ; au moins un test de chaque sorte existe et passe.
+- Le seul paquet déclaré dans `package.json` est Playwright, en dépendance de développement.
+- Après un push sur `main` dont tous les tests passent, la page publiée sur GitHub Pages affiche le titre « PayShare » et les quatre zones vides, et respecte les critères de la disposition.
+- Après un push sur `main` dont un test échoue, le workflow est en échec et la version en ligne reste la précédente.
+- Le README indique comment installer le projet, ouvrir le site en local (`npm start`) et lancer les tests (`npm test`).
 
 ## Disposition de l'écran
 
-- **En-tête** : titre « PayShare » et boutons Exporter, Importer, Réinitialiser.
-- **Ordinateur (768 px de large et plus (repère, à confirmer en E2)), deux colonnes :**
-  - à gauche : le formulaire de dépense, puis la liste des dépenses en dessous ;
-  - à droite : la liste des participants, chacun avec son solde sur la même ligne, puis le bloc Remboursements.
-- **Mobile (moins de 768 px (repère, à confirmer en E2)), une seule colonne, dans cet ordre :** participants (avec soldes), formulaire de dépense, liste des dépenses, remboursements.
-- Quel que soit l'écran, la liste des dépenses en affiche au plus 5 (repère, à confirmer en E2) ; un bouton permet d'en voir davantage (voir fonctionnalité 2), pour que les remboursements restent accessibles sans long défilement.
+- **En-tête** : titre « PayShare » et boutons Exporter, Importer, Réinitialiser (les boutons arrivent avec la fonctionnalité 5).
+- **Quatre zones**, chacune avec son titre : Participants (chacun avec son solde sur la même ligne), Nouvelle dépense (le formulaire), Dépenses (la liste), Remboursements.
+- **Ordinateur (768 px de large et plus), deux colonnes :**
+  - à gauche : Nouvelle dépense, puis Dépenses en dessous ;
+  - à droite : Participants, puis Remboursements.
+- **Mobile (de 360 à 767 px de large), une seule colonne, dans cet ordre :** Participants, Nouvelle dépense, Dépenses, Remboursements.
+
+Critères d'acceptation provisoires :
+- À 768 px et à 1280 px de large, les zones sont en deux colonnes : Nouvelle dépense au-dessus de Dépenses à gauche, Participants au-dessus de Remboursements à droite.
+- À 360 px et à 767 px de large, les zones sont sur une seule colonne, dans l'ordre Participants, Nouvelle dépense, Dépenses, Remboursements.
+- À ces quatre largeurs, la page ne défile pas horizontalement.
 
 ## Fonctionnalités (par ordre de priorité)
 
@@ -124,7 +137,7 @@ Critères d'acceptation provisoires :
 
 Le projet est fini quand :
 
-1. Le site est publié sur GitHub Pages et fonctionne sans serveur ni compte, dans un navigateur récent (Chrome, Firefox, Safari), sur mobile et sur ordinateur.
+1. Le site est publié sur GitHub Pages et fonctionne sans serveur ni compte, dans une version récente de Chrome, sur mobile et sur ordinateur. Firefox et Safari ne sont pas vérifiés.
 2. Chaque critère d'acceptation validé est couvert par au moins un test qui passe avec `npm test`, sur trois niveaux :
    - **calcul** (`node:test`) : parts, arrondis, soldes et remboursements, dont la comparaison avec une recherche exhaustive ;
    - **interface** (Playwright) : chaque effet visible attendu est vérifié dans la page (ex. une dépense créée est bien présente dans la liste, un message d'erreur s'affiche pour un montant invalide, le bouton « Afficher X autres dépenses » porte le bon X) ;
